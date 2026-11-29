@@ -1,0 +1,42 @@
+{
+  "business": {
+    "name": "My Cafe",
+    "owner": "Admin"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Iced Coffee",
+      "category": "Beverages",
+      "price": 75,
+      "stock": 80,
+      "minStock": 20
+    },
+    {
+      "id": 2,
+      "name": "Milk Tea",
+      "category": "Beverages",
+      "price": 80,
+      "stock": 65,
+      "minStock": 20
+    },
+    {
+      "id": 3,
+      "name": "Cheesecake",
+      "category": "Desserts",
+      "price": 120,
+      "stock": 40,
+      "minStock": 10
+    },
+    {
+      "id": 4,
+      "name": "Brownie",
+      "category": "Desserts",
+      "price": 90,
+      "stock": 5,
+      "minStock": 10
+    }
+  ],
+  "sales": [],
+  "stockMovements": []
+}

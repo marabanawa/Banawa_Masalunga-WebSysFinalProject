@@ -1,6 +1,7 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const stats = DB.getStats();
+document.addEventListener('DOMContentLoaded', async () => {
+    const stats = await DB.getStats();
     const container = document.getElementById('dashboard-content');
+    
     container.innerHTML = `
         <h2 style="margin-bottom: 20px;">Dashboard Overview</h2>
         <div class="dashboard-grid">
@@ -24,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="stat-info"><h4>Monthly Revenue</h4><h2>₱${stats.monthlyRevenue.toLocaleString()}</h2></div>
             </div>
         </div>
-
         <div class="chart-section">
             <div class="card">
                 <div class="card-header"><h3>Sales Trend</h3></div>

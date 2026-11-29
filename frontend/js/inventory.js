@@ -1,7 +1,8 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const data = DB.getData();
+document.addEventListener('DOMContentLoaded', async () => {
+    const products = await DB.getProducts(); 
     const tbody = document.getElementById('inventory-body');
-    tbody.innerHTML = data.products.map(product => {
+    
+    tbody.innerHTML = products.map(product => {
         let statusClass = "in-stock", statusText = "In Stock";
         if (product.stock === 0) { statusClass = "out-stock"; statusText = "Out of Stock"; }
         else if (product.stock <= product.minStock) { statusClass = "low-stock"; statusText = "Low Stock"; }

@@ -1,12 +1,13 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const data = DB.getData();
+document.addEventListener('DOMContentLoaded', async () => {
+    const sales = await DB.getSales(); 
     const tbody = document.getElementById('sales-history-body');
-    if (data.sales.length === 0) {
+
+    if (sales.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No sales recorded yet.</td></tr>`;
         return;
     }
     
-    tbody.innerHTML = data.sales.map(sale => `
+    tbody.innerHTML = sales.map(sale => `
         <tr>
             <td>${sale.id}</td>
             <td>${sale.date}</td>
