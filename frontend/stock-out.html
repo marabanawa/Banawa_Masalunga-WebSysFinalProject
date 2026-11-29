@@ -2,8 +2,11 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Stock-Out | MunchTrack</title>
-    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock-Out | MunchTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
@@ -12,17 +15,55 @@
         <main class="main-content">
             <div id="header-container"></div>
             <div class="page-content">
-                <h2 style="margin-bottom: 20px;">Record Stock-Out</h2>
-                <div class="card" style="max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Record Stock-Out</h2>
+                    <a href="inventory.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Inventory</a>
+                </div>
+
+                <div class="card full-width-card">
                     <form onsubmit="event.preventDefault(); alert('Stock-Out Recorded'); window.location.href='inventory.html';">
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Product</label><select style="width: 100%; padding: 10px;"><option>Iced Coffee</option><option>Milk Tea</option></select></div>
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Quantity</label><input type="number" required style="width: 100%; padding: 10px;"></div>
-                        <button type="submit" class="btn btn-danger" style="width: 100%;">Record</button>
+                        <div class="form-grid-3">
+                            <div class="form-col">
+                                <label>Product <span>*</span></label>
+                                <select required><option value="">Select product</option><option>Iced Coffee</option><option>Milk Tea</option></select>
+                            </div>
+
+                            <div class="form-col">
+                                <label>Quantity <span>*</span></label>
+                                <input type="number" placeholder="Enter quantity" required>
+                            </div>
+
+                            <div class="form-col">
+                                <label>Date <span>*</span></label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-col" style="margin-top: 20px; max-width: 50%;">
+                            <label>Reason <span>*</span></label>
+                            <select required>
+                                <option value="">Select reason</option>
+                                <option>Spoilage</option>
+                                <option>Damage</option>
+                                <option>Expired</option>
+                                <option>Internal Use</option>
+                            </select>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 15px; background: #fee2e2; border-radius: 6px; color: #ef4444; font-size: 0.9rem; max-width: 50%;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Note: This action will permanently deduct from inventory.
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+                            <a href="inventory.html" class="btn btn-outline">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Adjustment</button>
+                        </div>
                     </form>
                 </div>
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script><script src="js/layout.js"></script><script>loadLayout('stock-out');</script>
+    <script src="js/data.js"></script><script src="js/layout.js"></script>
+    <script>loadLayout('stock-out');</script>
 </body>
 </html>

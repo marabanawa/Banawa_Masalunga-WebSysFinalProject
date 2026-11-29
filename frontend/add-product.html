@@ -15,30 +15,86 @@
         <main class="main-content">
             <div id="header-container"></div>
             <div class="page-content">
-                <h2 style="margin-bottom: 20px;">Add New Product</h2>
-                <div class="card" style="max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Add New Product</h2>
+                    <a href="products.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Products</a>
+                </div>
+
+                <div class="card full-width-card">
                     <form id="add-product-form">
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Name</label><input type="text" id="p-name" required style="border: 1px solid var(--border); padding: 10px; border-radius: 5px; width: 100%;"></div>
-                        <div class="input-group">
-                            <label style="width: 120px; font-weight: 600;">Category</label>
-                            <select id="p-category" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 5px;">
-                                <option value="Beverages">Beverages</option><option value="Desserts">Desserts</option><option value="Snacks">Snacks</option>
-                            </select>
+                        <div class="form-grid-2">
+                            <div class="form-col">
+                                <label>Product Image (JPG, PNG)</label>
+                                <div class="image-upload-box tall-upload-box">
+                                    <i class="fa-regular fa-image" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                    <span>Click to upload or drag and drop</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="form-grid-2" style="margin-bottom: 20px;">
+                                    <div class="form-col">
+                                        <label>Product Name <span>*</span></label>
+                                        <input type="text" id="p-name" placeholder="Enter product name" required>
+                                    </div>
+
+                                    <div class="form-col">
+                                        <label>Category <span>*</span></label>
+                                        <select id="p-category" required>
+                                            <option value="">Select category</option>
+                                            <option value="Beverages">Beverages</option>
+                                            <option value="Desserts">Desserts</option>
+                                            <option value="Snacks">Snacks</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-col" style="margin-bottom: 20px;">
+                                    <label>Description</label>
+                                    <textarea rows="3" placeholder="Enter product description..."></textarea>
+                                </div>
+
+                                <div class="form-grid-3" style="margin-bottom: 20px;">
+                                    <div class="form-col">
+                                        <label>Unit</label>
+                                        <select><option>Select unit</option><option>pcs</option><option>cup</option></select>
+                                    </div>
+
+                                    <div class="form-col">
+                                        <label>Selling Price <span>*</span></label>
+                                        <input type="number" id="p-price" placeholder="₱ 0.00" required>
+                                    </div>
+
+                                    <div class="form-col">
+                                        <label>Cost Price</label>
+                                        <input type="number" id="p-cost" placeholder="₱ 0.00">
+                                    </div>
+                                </div>
+
+                                <div class="form-grid-2">
+                                    <div class="form-col">
+                                        <label>Initial Stock <span>*</span></label>
+                                        <input type="number" id="p-stock" placeholder="Enter quantity" required>
+                                    </div>
+                                    <div class="form-col">
+                                        <label>Min. Stock Alert <span>*</span></label>
+                                        <input type="number" id="p-minStock" placeholder="Enter quantity" required>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Price (₱)</label><input type="number" id="p-price" required style="border: 1px solid var(--border); padding: 10px; border-radius: 5px; width: 100%;"></div>
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Stock</label><input type="number" id="p-stock" required style="border: 1px solid var(--border); padding: 10px; border-radius: 5px; width: 100%;"></div>
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Min Alert</label><input type="number" id="p-minStock" required style="border: 1px solid var(--border); padding: 10px; border-radius: 5px; width: 100%;"></div>
-                        <div style="display: flex; gap: 10px; margin-top: 20px;">
-                            <a href="products.html" class="btn btn-outline" style="text-align: center; flex: 1;">Cancel</a>
-                            <button type="submit" class="btn btn-primary-sm" style="flex: 2;">Save Product</button>
+
+                        <div style="display: flex; gap: 10px; margin-top: 30px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 20px;">
+                            <a href="products.html" class="btn btn-outline">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Product</button>
                         </div>
                     </form>
                 </div>
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script>
-    <script src="js/layout.js"></script>
+    
+    <script src="js/data.js"></script><script src="js/layout.js"></script>
 
     <script>
         loadLayout('products');

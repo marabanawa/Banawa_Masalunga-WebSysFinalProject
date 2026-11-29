@@ -2,8 +2,11 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Stock-In | MunchTrack</title>
-    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock-In | MunchTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
@@ -12,17 +15,52 @@
         <main class="main-content">
             <div id="header-container"></div>
             <div class="page-content">
-                <h2 style="margin-bottom: 20px;">Record Stock-In</h2>
-                <div class="card" style="max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Record Stock-In</h2>
+                    <a href="inventory.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Inventory</a>
+                </div>
+
+                <div class="card full-width-card">
                     <form onsubmit="event.preventDefault(); alert('Stock-In Recorded'); window.location.href='inventory.html';">
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Product</label><select style="width: 100%; padding: 10px;"><option>Iced Coffee</option><option>Milk Tea</option></select></div>
-                        <div class="input-group"><label style="width: 120px; font-weight: 600;">Quantity</label><input type="number" required style="width: 100%; padding: 10px;"></div>
-                        <button type="submit" class="btn btn-primary-sm" style="width: 100%;">Record</button>
+                        <div class="form-grid-2">
+                            <div class="form-col">
+                                <label>Product <span>*</span></label>
+                                <select required><option value="">Select product</option><option>Iced Coffee</option><option>Milk Tea</option></select>
+                            </div>
+
+                            <div class="form-col">
+                                <label>Quantity <span>*</span></label>
+                                <input type="number" placeholder="Enter quantity" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid-2" style="margin-top: 20px;">
+                            <div class="form-col">
+                                <label>Supplier</label>
+                                <input type="text" placeholder="Enter supplier name">
+                            </div>
+                            
+                            <div class="form-col">
+                                <label>Reference No. (Optional)</label>
+                                <input type="text" placeholder="Enter reference no.">
+                            </div>
+                        </div>
+
+                        <div class="form-col" style="margin-top: 20px;">
+                            <label>Notes (Optional)</label>
+                            <textarea rows="3" placeholder="Enter notes..."></textarea>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+                            <a href="inventory.html" class="btn btn-outline">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Record Stock-In</button>
+                        </div>
                     </form>
                 </div>
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script><script src="js/layout.js"></script><script>loadLayout('stock-in');</script>
+    <script src="js/data.js"></script><script src="js/layout.js"></script>
+    <script>loadLayout('stock-in');</script>
 </body>
 </html>
