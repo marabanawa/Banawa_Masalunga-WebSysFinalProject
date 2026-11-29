@@ -95,19 +95,23 @@
     </div>
     
     <script src="js/data.js"></script><script src="js/layout.js"></script>
-
     <script>
         loadLayout('products');
-        document.getElementById('add-product-form').addEventListener('submit', (e) => {
+        document.getElementById('add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            DB.addProduct({
+            const response = await DB.addProduct({
                 name: document.getElementById('p-name').value,
                 category: document.getElementById('p-category').value,
                 price: parseFloat(document.getElementById('p-price').value),
                 stock: parseInt(document.getElementById('p-stock').value),
                 minStock: parseInt(document.getElementById('p-minStock').value)
             });
-            window.location.href = 'products.html';
+            
+            if(response.error) {
+                alert(response.error);
+            } else {
+                window.location.href = 'products.html';
+            }
         });
     </script>
 </body>

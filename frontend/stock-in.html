@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,23 +21,23 @@
                 </div>
 
                 <div class="card full-width-card">
-                    <form onsubmit="event.preventDefault(); alert('Stock-In Recorded'); window.location.href='inventory.html';">
+                    <form id="stock-in-form">
                         <div class="form-grid-2">
                             <div class="form-col">
                                 <label>Product <span>*</span></label>
-                                <select required><option value="">Select product</option><option>Iced Coffee</option><option>Milk Tea</option></select>
+                                <select id="in-product" required><option value="">Loading products...</option></select>
                             </div>
 
                             <div class="form-col">
                                 <label>Quantity <span>*</span></label>
-                                <input type="number" placeholder="Enter quantity" required>
+                                <input type="number" id="in-qty" placeholder="Enter quantity" required min="1">
                             </div>
                         </div>
-                        
+
                         <div class="form-grid-2" style="margin-top: 20px;">
                             <div class="form-col">
                                 <label>Supplier</label>
-                                <input type="text" placeholder="Enter supplier name">
+                                <input type="text" id="in-supplier" placeholder="Enter supplier name">
                             </div>
                             
                             <div class="form-col">
@@ -48,7 +48,7 @@
 
                         <div class="form-col" style="margin-top: 20px;">
                             <label>Notes (Optional)</label>
-                            <textarea rows="3" placeholder="Enter notes..."></textarea>
+                            <textarea id="in-notes" rows="3" placeholder="Enter notes..."></textarea>
                         </div>
 
                         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
@@ -60,7 +60,33 @@
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script><script src="js/layout.js"></script>
-    <script>loadLayout('stock-in');</script>
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script>
+        loadLayout('stock-in');
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            const products = await DB.getProducts();
+            const select = document.getElementById('in-product');
+            select.innerHTML = '<option value="">Select product</option>' + 
+                products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+        });
+
+        document.getElementById('stock-in-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const productId = document.getElementById('in-product').value;
+            const quantity = document.getElementById('in-qty').value;
+            const note = document.getElementById('in-notes').value || 'Stock In';
+
+            const response = await DB.moveStock('in', productId, quantity, note);
+            
+            if(response.error) {
+                alert(response.error);
+            } else {
+                alert('Stock-In Recorded successfully!');
+                window.location.href = 'inventory.html';
+            }
+        });
+    </script>
 </body>
 </html>

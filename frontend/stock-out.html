@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +7,6 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
     <div class="app-layout">
         <div id="sidebar-container"></div>
@@ -19,18 +17,17 @@
                     <h2>Record Stock-Out</h2>
                     <a href="inventory.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Inventory</a>
                 </div>
-
                 <div class="card full-width-card">
-                    <form onsubmit="event.preventDefault(); alert('Stock-Out Recorded'); window.location.href='inventory.html';">
+                    <form id="stock-out-form">
                         <div class="form-grid-3">
                             <div class="form-col">
                                 <label>Product <span>*</span></label>
-                                <select required><option value="">Select product</option><option>Iced Coffee</option><option>Milk Tea</option></select>
+                                <select id="out-product" required><option value="">Loading products...</option></select>
                             </div>
-
+                            
                             <div class="form-col">
                                 <label>Quantity <span>*</span></label>
-                                <input type="number" placeholder="Enter quantity" required>
+                                <input type="number" id="out-qty" placeholder="Enter quantity" required min="1">
                             </div>
 
                             <div class="form-col">
@@ -41,19 +38,17 @@
 
                         <div class="form-col" style="margin-top: 20px; max-width: 50%;">
                             <label>Reason <span>*</span></label>
-                            <select required>
+                            <select id="out-reason" required>
                                 <option value="">Select reason</option>
-                                <option>Spoilage</option>
-                                <option>Damage</option>
-                                <option>Expired</option>
-                                <option>Internal Use</option>
+                                <option value="Spoilage">Spoilage</option>
+                                <option value="Damage">Damage</option>
+                                <option value="Expired">Expired</option>
+                                <option value="Internal Use">Internal Use</option>
                             </select>
                         </div>
-                        
                         <div style="margin-top: 20px; padding: 15px; background: #fee2e2; border-radius: 6px; color: #ef4444; font-size: 0.9rem; max-width: 50%;">
                             <i class="fa-solid fa-triangle-exclamation"></i> Note: This action will permanently deduct from inventory.
                         </div>
-
                         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
                             <a href="inventory.html" class="btn btn-outline">Cancel</a>
                             <button type="submit" class="btn btn-primary">Save Adjustment</button>
@@ -63,7 +58,33 @@
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script><script src="js/layout.js"></script>
-    <script>loadLayout('stock-out');</script>
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script>
+        loadLayout('stock-out');
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            const products = await DB.getProducts();
+            const select = document.getElementById('out-product');
+            select.innerHTML = '<option value="">Select product</option>' + 
+                products.map(p => `<option value="${p.id}">${p.name} (Stock: ${p.stock})</option>`).join('');
+        });
+
+        document.getElementById('stock-out-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const productId = document.getElementById('out-product').value;
+            const quantity = document.getElementById('out-qty').value;
+            const reason = document.getElementById('out-reason').value;
+
+            const response = await DB.moveStock('out', productId, quantity, reason);
+            
+            if(response.error) {
+                alert(response.error);
+            } else {
+                alert('Stock-Out Recorded successfully!');
+                window.location.href = 'inventory.html';
+            }
+        });
+    </script>
 </body>
 </html>
