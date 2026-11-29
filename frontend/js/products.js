@@ -12,9 +12,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (product.stock === 0) { statusClass = "out-stock"; statusText = "Out of Stock"; }
         else if (product.stock <= product.minStock) { statusClass = "low-stock"; statusText = "Low Stock"; }
         
+        let imgTag = product.image ? `<img src="${product.image}" style="width: 30px; height: 30px; border-radius: 4px; object-fit: cover;">` : `<i class="fa-solid fa-box"></i>`;
+
         return `
             <tr>
-                <td>${product.name}</td>
+                <td>${imgTag} ${product.name}</td>
                 <td>${product.category}</td>
                 <td>₱${product.price}</td>
                 <td>${product.stock}</td>

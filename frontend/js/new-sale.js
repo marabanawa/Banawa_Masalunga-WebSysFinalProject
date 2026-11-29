@@ -8,18 +8,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 function renderProducts(products) {
     const grid = document.getElementById('pos-product-grid');
     const available = products.filter(p => p.stock > 0);
+    
     if (available.length === 0) {
         grid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">No products available.</p>';
         return;
     }
-    grid.innerHTML = available.map(product => `
-        <div class="pos-product-card" onclick="addToCart(${product.id})">
-            <i class="fa-solid fa-box" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
-            <h4>${product.name}</h4>
-            <p>₱${product.price}</p>
-            <span>Stock: ${product.stock}</span>
-        </div>
-    `).join('');
+    
+    grid.innerHTML = available.map(product => {
+        let imageHTML = '';
+        if (product.image && product.image !== "") {
+            imageHTML = `<img src="${product.image}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">`;
+        } else {
+            imageHTML = `<i class="fa-solid fa-box" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>`;
+        }
+
+        return `
+            <div class="pos-product-card" onclick="addToCart(${product.id})">
+                ${imageHTML}
+                <h4>${product.name}</h4>
+                <p>₱${product.price}</p>
+                <span>Stock: ${product.stock}</span>
+            </div>
+        `;
+    }).join('');
 }
 
 function filterProducts() {

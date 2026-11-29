@@ -19,7 +19,6 @@ function seed() {
       { id: 3, name: "Cheesecake", category: "Desserts", price: 120, stock: 40, minStock: 10 },
       { id: 4, name: "Brownie", category: "Desserts", price: 90, stock: 5, minStock: 10 }
     ],
-    
     sales: [],
     stockMovements: []
   };
@@ -65,12 +64,21 @@ app.get("/api/products/:id", (req, res) => {
 });
 
 app.post("/api/products", (req, res) => {
-  const { name, category, price, stock, minStock } = req.body;
+  const { name, category, price, stock, minStock, image } = req.body;
   if (!String(name || "").trim() || !String(category || "").trim()) return bad(res, "Name and category are required");
   if (![price, stock, minStock].every(v => Number.isFinite(Number(v)) && Number(v) >= 0)) return bad(res, "Price, stock, and minimum stock must be non-negative numbers");
   
   const db = readDB();
-  const product = { id: nextId(db.products), name: String(name).trim(), category: String(category).trim(), price: Number(price), stock: Number(stock), minStock: Number(minStock) };
+  const product = { 
+      id: nextId(db.products), 
+      name: String(name).trim(), 
+      category: String(category).trim(), 
+      price: Number(price), 
+      stock: Number(stock), 
+      minStock: Number(minStock),
+      image: image || "" // Saves the base64 image string
+  };
+  
   db.products.push(product); writeDB(db);
   res.status(201).json(product);
 });
@@ -79,7 +87,7 @@ app.patch("/api/products/:id", (req, res) => {
   const db = readDB(), p = db.products.find(x => x.id === Number(req.params.id));
   if (!p) return notFound(res, "Product not found");
 
-  for (const key of ["name", "category", "price", "stock", "minStock"]) {
+  for (const key of ["name", "category", "price", "stock", "minStock", "image"]) {
     if (req.body[key] !== undefined) {
       if (["price", "stock", "minStock"].includes(key) && (!Number.isFinite(Number(req.body[key])) || Number(req.body[key]) < 0)) return bad(res, `${key} must be a non-negative number`);
       p[key] = ["price", "stock", "minStock"].includes(key) ? Number(req.body[key]) : String(req.body[key]).trim();
@@ -163,4 +171,5 @@ app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: "Internal server error" });
 });
+
 app.listen(PORT, () => console.log(`MunchTrack API running at http://localhost:${PORT}`));

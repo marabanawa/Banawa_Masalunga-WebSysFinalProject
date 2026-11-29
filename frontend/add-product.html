@@ -98,16 +98,33 @@
     
     <script src="js/data.js"></script>
     <script src="js/layout.js"></script>
-    <script>
+        <script>
         loadLayout('products');
+        let base64Image = "";
+
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    base64Image = event.target.result; // This is the image as text
+                    document.querySelector('.image-upload-box span').innerText = 'Image Selected!';
+                    document.querySelector('.image-upload-box').style.borderColor = 'var(--success)';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
         document.getElementById('add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            
             const response = await DB.addProduct({
                 name: document.getElementById('p-name').value,
                 category: document.getElementById('p-category').value,
                 price: parseFloat(document.getElementById('p-price').value),
                 stock: parseInt(document.getElementById('p-stock').value),
-                minStock: parseInt(document.getElementById('p-minStock').value)
+                minStock: parseInt(document.getElementById('p-minStock').value),
+                image: base64Image // Send the image text to the backend
             });
             
             if(response.error) {
