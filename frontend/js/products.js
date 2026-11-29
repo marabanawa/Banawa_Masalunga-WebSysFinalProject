@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const products = await DB.getProducts(); 
+    const products = await DB.getProducts();
     const tbody = document.getElementById('product-list-body');
     
     if (products.length === 0) {
@@ -19,12 +19,40 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td>₱${product.price}</td>
                 <td>${product.stock}</td>
                 <td><span class="badge ${statusClass}">${statusText}</span></td>
-                
                 <td>
-                    <i class="fa-solid fa-edit" style="cursor: pointer; color: var(--primary);"></i> 
-                    <i class="fa-solid fa-trash" style="cursor: pointer; color: var(--danger);"></i>
+                    <i class="fa-solid fa-edit" style="cursor: pointer; color: var(--primary); margin-right: 15px;" onclick="editProduct(${product.id}, '${product.name}', ${product.price})"></i> 
+                    <i class="fa-solid fa-trash" style="cursor: pointer; color: var(--danger);" onclick="deleteProduct(${product.id})"></i>
                 </td>
             </tr>
         `;
     }).join('');
 });
+
+async function deleteProduct(id) {
+    if(confirm("Are you sure you want to permanently delete this product?")) {
+        const response = await fetch(`http://localhost:3000/api/products/${id}`, { method: 'DELETE' });
+        if(response.ok) {
+            alert("Product deleted successfully!");
+            window.location.reload();
+        } else {
+            alert("Failed to delete product.");
+        }
+    }
+}
+
+async function editProduct(id, currentName, currentPrice) {
+    const newPrice = prompt(`Edit price for ${currentName}:`, currentPrice);
+    if(newPrice !== null && newPrice !== "" && !isNaN(newPrice)) {
+        const response = await fetch(`http://localhost:3000/api/products/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ price: Number(newPrice) })
+        });
+        if(response.ok) {
+            alert("Product price updated!");
+            window.location.reload();
+        } else {
+            alert("Failed to update product.");
+        }
+    }
+}

@@ -159,7 +159,9 @@
 
         document.getElementById('profile-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            alert('Profile updated! (Note: Backend update route pending)');
+            alert('Profile updated! (Visual demo only)');
+            document.querySelector('.header-profile span').innerText = document.getElementById('set-business').value;
+            document.querySelector('.profile-info span').innerText = document.getElementById('set-name').value;
         });
 
         document.getElementById('security-form').addEventListener('submit', (e) => {

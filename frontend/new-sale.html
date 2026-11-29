@@ -15,7 +15,10 @@
                 <h2 style="margin-bottom: 20px;">New Sale</h2>
                 <div class="pos-layout">
                     <div>
-                        <div class="search-bar" style="width: 100%; margin-bottom: 20px;"><i class="fa-solid fa-search"></i><input type="text" id="pos-search" placeholder="Search products..." onkeyup="filterProducts()"></div>
+                        <div class="search-bar" style="width: 100%; margin-bottom: 20px;">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="pos-search" placeholder="Search products..." onkeyup="filterProducts()">
+                        </div>
                         <div class="product-grid" id="pos-product-grid"></div>
                     </div>
 
@@ -25,13 +28,16 @@
                         <div class="cart-footer">
                             <div class="total-row"><span>Total:</span><span id="cart-total">₱0.00</span></div>
                             <select id="payment-method" style="width: 100%; padding: 10px; margin-bottom: 10px;"><option value="Cash">Cash</option><option value="Card">Card</option><option value="GCash">GCash</option></select>
-                            <button class="btn btn-primary-sm" style="width: 100%; padding: 15px;" onclick="completeSale()">Complete Sale</button>
+                            <button class="btn btn-primary" style="width: 100%; padding: 15px; justify-content: center;" onclick="completeSale()">Complete Sale</button>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
-    <script src="js/data.js"></script><script src="js/layout.js"></script><script src="/js/new-sale.js"></script><script>loadLayout('sales');</script>
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/new-sale.js"></script>
+    <script>loadLayout('sales');</script>
 </body>
 </html>

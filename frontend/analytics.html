@@ -2,11 +2,8 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics | MunchTrack</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analytics | MunchTrack</title>
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
@@ -19,34 +16,29 @@
                 <div class="dashboard-grid">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="fa-solid fa-chart-bar"></i></div>
-                        <div class="stat-info"><h4>Sales</h4><h2>₱128,500</h2></div>
+                        <div class="stat-info"><h4>Total Sales</h4><h2 id="stat-sales">₱0</h2></div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon orange"><i class="fa-solid fa-pie-chart"></i></div>
-                        <div class="stat-info"><h4>Beverages</h4><h2>45%</h2></div>
+                        <div class="stat-info"><h4>Top Category</h4><h2 id="stat-cat">-</h2></div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon green"><i class="fa-solid fa-arrow-trend-up"></i></div>
-                        <div class="stat-info"><h4>Growth</h4><h2>+12%</h2></div>
+                        <div class="stat-info"><h4>Total Orders</h4><h2 id="stat-orders">0</h2></div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon red"><i class="fa-solid fa-bag-shopping"></i></div>
-                        <div class="stat-info"><h4>Orders</h4><h2>1,240</h2></div>
+                        <div class="stat-info"><h4>Products</h4><h2 id="stat-products">0</h2></div>
                     </div>
                 </div>
+
                 <div class="card">
                     <div class="card-header"><h3>Monthly Sales Trend</h3></div>
-                    <div class="chart-placeholder" style="height: 260px;">
-                        <div class="chart-bar" style="height: 45%;"></div>
-                        <div class="chart-bar" style="height: 65%;"></div>
-                        <div class="chart-bar" style="height: 35%;"></div>
-                        <div class="chart-bar" style="height: 80%;"></div>
-                        <div class="chart-bar" style="height: 55%;"></div>
-                        <div class="chart-bar" style="height: 92%;"></div>
-                        <div class="chart-bar" style="height: 70%;"></div>
+                    <div class="chart-placeholder" id="chart-container" style="height: 260px; display: flex; align-items: flex-end; gap: 10px; padding: 20px;">
+                        <!-- Bars will be injected here -->
                     </div>
                 </div>
             </div>
@@ -54,6 +46,29 @@
     </div>
     <script src="js/data.js"></script>
     <script src="js/layout.js"></script>
-    <script>loadLayout('analytics');</script>
+    <script>
+        loadLayout('analytics');
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            const sales = await DB.getSales();
+            const products = await DB.getProducts();
+            
+            const totalSales = sales.reduce((sum, s) => sum + s.total, 0);
+            document.getElementById('stat-sales').innerText = `₱${totalSales.toLocaleString()}`;
+            document.getElementById('stat-orders').innerText = sales.length;
+            document.getElementById('stat-products').innerText = products.length;
+            
+            const chartContainer = document.getElementById('chart-container');
+            if (sales.length === 0) {
+                chartContainer.innerHTML = '<p style="margin: auto; color: var(--text-muted);">No sales data yet to generate chart.</p>';
+            } else {
+                const maxSale = Math.max(...sales.map(s => s.total)) || 1;
+                chartContainer.innerHTML = sales.slice(0, 7).reverse().map(sale => {
+                    const heightPercentage = (sale.total / maxSale) * 100;
+                    return `<div class="chart-bar" style="height: ${heightPercentage}%; flex: 1; background: var(--primary); border-radius: 4px 4px 0 0;" title="Sale ID: ${sale.id} | ₱${sale.total}"></div>`;
+                }).join('');
+            }
+        });
+    </script>
 </body>
 </html>

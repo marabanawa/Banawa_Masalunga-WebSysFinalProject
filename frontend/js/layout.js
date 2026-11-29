@@ -24,7 +24,7 @@ async function loadLayout(activePage) {
                     <a href="reports.html" class="nav-item ${activePage === 'reports' ? 'active' : ''}"><i class="fa-solid fa-file-invoice"></i> Reports</a>
                     <a href="notifications.html" class="nav-item ${activePage === 'notifications' ? 'active' : ''}"><i class="fa-solid fa-bell"></i> Notifications</a>
                 </nav>
-
+                
                 <div class="sidebar-footer">
                     <a href="settings.html" class="nav-item ${activePage === 'settings' ? 'active' : ''}"><i class="fa-solid fa-gear"></i> Settings</a>
                     <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
@@ -38,14 +38,12 @@ async function loadLayout(activePage) {
             <header class="top-header">
                 <div class="search-bar">
                     <i class="fa-solid fa-search" style="color: var(--text-muted);"></i>
-                    <input type="text" placeholder="Search...">
+                    <input type="text" id="global-search" placeholder="Search products and press Enter..." onkeypress="handleGlobalSearch(event)">
                 </div>
-
                 <div class="header-profile">
                     <span style="font-weight: 600; color: var(--text-muted); margin-right: 15px;">
                         <i class="fa-solid fa-store"></i> ${data.name}
                     </span>
-                    
                     <div class="profile-info">
                         <span>${data.owner}</span>
                         <i class="fa-solid fa-circle-user"></i>
@@ -53,5 +51,12 @@ async function loadLayout(activePage) {
                 </div>
             </header>
         `;
+    }
+}
+
+function handleGlobalSearch(event) {
+    if (event.key === 'Enter') {
+        const query = event.target.value;
+        window.location.href = `products.html?search=${encodeURIComponent(query)}`;
     }
 }
