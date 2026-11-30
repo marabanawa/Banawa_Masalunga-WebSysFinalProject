@@ -43,7 +43,7 @@ a {
 
 .app-layout { 
     display: flex; 
-    min-height: 100vh; 
+    height: 100vh; 
     overflow: hidden; 
 }
 
@@ -54,6 +54,9 @@ a {
     display: flex; 
     flex-direction: column; 
     flex-shrink: 0; 
+    height: 100vh; 
+    position: sticky; 
+    top: 0;
 }
 
 .sidebar-header { 
@@ -631,6 +634,7 @@ a {
         height: auto; 
         flex-direction: row; 
         overflow-x: auto; 
+        position: relative;
     }
 
     .sidebar-header, 

@@ -24,7 +24,6 @@ async function loadLayout(activePage) {
                     <a href="reports.html" class="nav-item ${activePage === 'reports' ? 'active' : ''}"><i class="fa-solid fa-file-invoice"></i> Reports</a>
                     <a href="notifications.html" class="nav-item ${activePage === 'notifications' ? 'active' : ''}"><i class="fa-solid fa-bell"></i> Notifications</a>
                 </nav>
-                
                 <div class="sidebar-footer">
                     <a href="settings.html" class="nav-item ${activePage === 'settings' ? 'active' : ''}"><i class="fa-solid fa-gear"></i> Settings</a>
                     <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
@@ -34,6 +33,11 @@ async function loadLayout(activePage) {
     }
 
     if (headerContainer) {
+        const profilePic = localStorage.getItem('munchtrack_profile_pic');
+        const imgTag = profilePic 
+            ? `<img src="${profilePic}" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; margin-left: 10px;">` 
+            : `<i class="fa-solid fa-circle-user"></i>`;
+
         headerContainer.innerHTML = `
             <header class="top-header">
                 <div class="search-bar">
@@ -46,7 +50,7 @@ async function loadLayout(activePage) {
                     </span>
                     <div class="profile-info">
                         <span>${data.owner}</span>
-                        <i class="fa-solid fa-circle-user"></i>
+                        ${imgTag}
                     </div>
                 </div>
             </header>

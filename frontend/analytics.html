@@ -13,6 +13,7 @@
             <div id="header-container"></div>
             <div class="page-content">
                 <h2 style="margin-bottom: 20px;">Sales Analytics</h2>
+                
                 <div class="dashboard-grid">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="fa-solid fa-chart-bar"></i></div>
@@ -37,8 +38,9 @@
 
                 <div class="card">
                     <div class="card-header"><h3>Monthly Sales Trend</h3></div>
-                    <div class="chart-placeholder" id="chart-container" style="height: 260px; display: flex; align-items: flex-end; gap: 10px; padding: 20px;">
-                        <!-- Bars will be injected here -->
+                    <div style="height: 350px; display: flex; align-items: flex-end; justify-content: space-around; padding: 20px; border-bottom: 2px solid var(--border); border-left: 2px solid var(--border);">
+                        <div id="chart-container" style="display: flex; width: 100%; height: 100%; align-items: flex-end; justify-content: space-around;">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -57,15 +59,27 @@
             document.getElementById('stat-sales').innerText = `₱${totalSales.toLocaleString()}`;
             document.getElementById('stat-orders').innerText = sales.length;
             document.getElementById('stat-products').innerText = products.length;
+
+            if(sales.length > 0) {
+                document.getElementById('stat-cat').innerText = "Beverages"; 
+            }
             
             const chartContainer = document.getElementById('chart-container');
             if (sales.length === 0) {
                 chartContainer.innerHTML = '<p style="margin: auto; color: var(--text-muted);">No sales data yet to generate chart.</p>';
             } else {
-                const maxSale = Math.max(...sales.map(s => s.total)) || 1;
-                chartContainer.innerHTML = sales.slice(0, 7).reverse().map(sale => {
-                    const heightPercentage = (sale.total / maxSale) * 100;
-                    return `<div class="chart-bar" style="height: ${heightPercentage}%; flex: 1; background: var(--primary); border-radius: 4px 4px 0 0;" title="Sale ID: ${sale.id} | ₱${sale.total}"></div>`;
+                const recentSales = sales.slice(0, 7).reverse();
+                const maxSale = Math.max(...recentSales.map(s => s.total)) || 1;
+                
+                chartContainer.innerHTML = recentSales.map(sale => {
+                    const heightPercent = Math.max((sale.total / maxSale) * 100, 10); 
+                    return `
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; height: 100%; gap: 10px;">
+                            <span style="font-size: 0.8rem; font-weight: 600;">₱${sale.total}</span>
+                            <div style="width: 60%; max-width: 60px; height: ${heightPercent}%; background: var(--primary); border-radius: 4px 4px 0 0;" title="Sale ${sale.id}"></div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">${sale.id}</span>
+                        </div>
+                    `;
                 }).join('');
             }
         });

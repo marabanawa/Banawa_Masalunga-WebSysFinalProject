@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,6 +67,14 @@
             align-items: center; 
             font-size: 3rem; 
             margin-bottom: 20px; 
+            overflow: hidden; 
+            border: 2px solid transparent; 
+            transition: 0.2s;
+        }
+
+        .avatar-preview:hover { 
+            border-color: var(--primary); 
+            opacity: 0.8;
         }
     </style>
 </head>
@@ -77,20 +86,37 @@
             <div id="header-container"></div>
             <div class="page-content">
                 <h2 style="margin-bottom: 25px; font-size: 1.25rem;">System Settings</h2>
+                
                 <div class="settings-layout">
                     <div class="card settings-sidebar" style="height: fit-content; padding: 10px;">
-                        <button class="settings-tab active" onclick="switchTab('profile', this)"><i class="fa-solid fa-user"></i> Profile Settings</button>
-                        <button class="settings-tab" onclick="switchTab('security', this)"><i class="fa-solid fa-shield-halved"></i> Security</button>
-                        <button class="settings-tab" onclick="switchTab('business', this)"><i class="fa-solid fa-store"></i> Business Preferences</button>
+                        <button class="settings-tab active" onclick="switchTab('profile', this)">
+                            <i class="fa-solid fa-user"></i> Profile Settings
+                        </button>
+
+                        <button class="settings-tab" onclick="switchTab('security', this)">
+                            <i class="fa-solid fa-shield-halved"></i> Security
+                        </button>
+
+                        <button class="settings-tab" onclick="switchTab('business', this)">
+                            <i class="fa-solid fa-store"></i> Business Preferences
+                        </button>
+
                         <hr style="border: none; border-top: 1px solid var(--border); margin: 10px 0;">
-                        <a href="index.html" class="settings-tab" style="color: var(--danger); text-decoration: none;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                        <a href="index.html" class="settings-tab" style="color: var(--danger); text-decoration: none;">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </a>
                     </div>
 
                     <div class="card">
                         <div id="tab-profile" class="settings-content active">
                             <h3 style="margin-bottom: 20px; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Profile Information</h3>
                             <div style="display: flex; gap: 30px; align-items: flex-start;">
-                                <div class="avatar-preview"><i class="fa-solid fa-user-circle"></i></div>
+                                
+                                <div class="avatar-preview" style="cursor: pointer;" title="Click to upload picture" onclick="document.getElementById('profile-pic-input').click()">
+                                    <i class="fa-solid fa-user-circle"></i>
+                                    <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                                </div>
+                                
                                 <form id="profile-form" style="flex: 1;">
                                     <div class="form-row">
                                         <div class="form-col"><label>Full Name</label><input type="text" id="set-name" required></div>
@@ -108,6 +134,7 @@
                                 </form>
                             </div>
                         </div>
+
                         <div id="tab-security" class="settings-content">
                             <h3 style="margin-bottom: 20px; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Change Password</h3>
                             <form id="security-form" style="max-width: 500px;">
@@ -117,6 +144,7 @@
                                 <div style="display: flex; justify-content: flex-end;"><button type="submit" class="btn btn-primary">Update Password</button></div>
                             </form>
                         </div>
+
                         <div id="tab-business" class="settings-content">
                             <h3 style="margin-bottom: 20px; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Business Preferences</h3>
                             <form id="business-form">
@@ -136,10 +164,12 @@
             </div>
         </main>
     </div>
+
     <script src="js/data.js"></script>
     <script src="js/layout.js"></script>
     <script>
         loadLayout('settings');
+        
         function switchTab(tabId, btnElement) {
             document.querySelectorAll('.settings-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.settings-tab').forEach(el => el.classList.remove('active'));
@@ -154,6 +184,26 @@
                 document.getElementById('set-name').value = data.owner || 'Admin';
                 document.getElementById('set-email').value = data.email || 'admin@munchtrack.com';
                 document.getElementById('set-business').value = data.name || 'My Cafe';
+            }
+            
+            const savedPic = localStorage.getItem('munchtrack_profile_pic');
+            if(savedPic) {
+                document.querySelector('.avatar-preview').innerHTML = `<img src="${savedPic}" style="width: 100%; height: 100%; object-fit: cover;">`;
+            }
+        });
+
+        document.getElementById('profile-pic-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const base64Image = event.target.result;
+                    localStorage.setItem('munchtrack_profile_pic', base64Image);
+                    document.querySelector('.avatar-preview').innerHTML = `<img src="${base64Image}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                    alert("Profile picture updated!");
+                    loadLayout('settings'); // Refresh header
+                };
+                reader.readAsDataURL(file);
             }
         });
 
