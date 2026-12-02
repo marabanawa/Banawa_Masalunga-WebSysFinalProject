@@ -83,6 +83,7 @@ The system provides a centralized platform for managing inventory and viewing sa
 - HTML
 - CSS
 - JavaScript
+- Font Awesome
 
 **Backend**
 - Node.js
