@@ -80,10 +80,9 @@ The system provides a centralized platform for managing inventory and viewing sa
 ## 🛠️ Technologies Used
 
 **Frontend**
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
-- Font Awesome 6
 
 **Backend**
 - Node.js
@@ -96,7 +95,6 @@ The system provides a centralized platform for managing inventory and viewing sa
 
 **Development Tools**
 - Visual Studio Code
-- Git
 - GitHub
 
 ---
@@ -156,7 +154,6 @@ Make sure you have installed:
 
 - [Node.js](https://nodejs.org/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Git](https://git-scm.com/)
 
 ### Step 1: Clone the Repository
 
